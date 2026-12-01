@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16191a">
+  <title>VoxMachina — Speech synthesis workbench</title>
+  <link rel="stylesheet" href="./demo/style.css">
+  <script type="module" src="./demo/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span>VoxMachina</span>
+    </div>
+    <div class="edition">Speech synthesis workbench</div>
+    <a class="header-link" href="./samples/index.html">Listening samples</a>
+  </header>
+
+  <main>
+    <div class="workspace">
+      <section class="panel composer" aria-labelledby="composer-title">
+        <h1 id="composer-title">Utterance</h1>
+        <div class="mode" role="group" aria-label="Input mode">
+          <button type="button" class="selected" data-mode="text" aria-pressed="true">German text</button>
+          <button type="button" data-mode="phonemes" aria-pressed="false">Phonemes</button>
+          <button type="button" data-mode="articulation" aria-pressed="false">Articulation</button>
+        </div>
+        <label id="input-label" class="visually-hidden" for="speech-input">German speech text</label>
+        <textarea id="speech-input" lang="de" spellcheck="true" rows="7" aria-describedby="input-help" maxlength="20000">Guten Morgen! Ich spreche Deutsch. Hörst du den Unterschied?</textarea>
+        <p id="input-help" class="hint">Enter German text. Punctuation shapes phrasing and pauses.</p>
+        <div class="actions">
+          <button id="speak" type="button" class="primary">▶ <span>Speak</span></button>
+          <button id="stop" type="button" disabled>■ <span>Stop</span></button>
+          <button id="wav" type="button" disabled>Export WAV</button>
+        </div>
+        <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+        <p class="status" id="status" role="status">Ready</p>
+        <div class="output">
+          <div class="output-heading">
+            <h2>Waveform</h2>
+            <span id="audio-meta" class="meta">No audio yet</span>
+          </div>
+          <canvas id="waveform" role="img" aria-label="Waveform of generated audio"></canvas>
+          <details class="transcription">
+            <summary>Phoneme sequence</summary>
+            <p id="phoneme-output" class="ipa">The sequence appears after synthesis.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="panel voice" aria-labelledby="voice-title">
+        <h2 id="voice-title">Voice</h2>
+        <label for="preset">Preset</label>
+        <select id="preset"></select>
+        <p id="preset-description" class="hint description"></p>
+        <div class="actions preset-actions">
+          <button id="preview" type="button">▷ Preview voice</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <div class="settings" id="settings"></div>
+        <div class="voice-files">
+          <div class="actions">
+            <button type="button" id="save">Save preset</button>
+            <button type="button" id="duplicate">Duplicate</button>
+            <button type="button" id="import">Import JSON</button>
+            <button type="button" id="export">Export JSON</button>
+          </div>
+          <input type="file" id="file" accept=".json,application/json" hidden>
+          <p id="voice-status" class="hint voice-status" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="save-dialog">
+    <form id="save-form">
+      <h2 id="save-title">Save preset</h2>
+      <label for="preset-name">Name</label>
+      <input id="preset-name" type="text" required maxlength="64">
+      <p class="hint" id="save-help">Stored locally in this browser.</p>
+      <div class="actions">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" id="cancel-save">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoxMachina — Listening samples</title>
+  <link rel="stylesheet" href="../demo/style.css">
+  <script type="module" src="../demo/listening.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span>VoxMachina</span>
+    </div>
+    <a class="header-link" href="../">Workbench</a>
+  </header>
+  <main class="listening">
+    <h1>Listening samples</h1>
+    <p id="sample-error" class="error" role="status"></p>
+    <section class="panel" aria-labelledby="sample-sentence-title">
+      <h2 id="sample-sentence-title">German sentences</h2>
+      <p class="hint">Transcribe each clip before revealing its text.</p>
+      <div class="sample-grid" id="sample-sentences"></div>
+    </section>
+    <section class="panel" aria-labelledby="sample-contrast-title">
+      <h2 id="sample-contrast-title">Phoneme contrasts</h2>
+      <p class="hint">Choose the word you heard, then reveal the answer.</p>
+      <div class="sample-grid" id="sample-contrasts"></div>
+    </section>
+    <section class="panel" aria-labelledby="sample-preset-title">
+      <h2 id="sample-preset-title">Voice presets</h2>
+      <p class="hint" id="voice-text" lang="de"></p>
+      <div class="sample-grid" id="sample-voices"></div>
+    </section>
+  </main>
+</body>
+</html>

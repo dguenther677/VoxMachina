@@ -1,0 +1,443 @@
+{
+  "sampleRate": 24000,
+  "format": "mono PCM16",
+  "presetPrompt": "Guten Morgen! Die kleine Maus sieht drei grüne Bäume. Hörst du mich?",
+  "voices": [
+    {
+      "file": "preset-studio.wav",
+      "seconds": 5.84612,
+      "sha256": "99c775a03d33ea4df95f6e36263dc3404053ca7422f4ece13d0a3d2ad32cde27",
+      "id": "studio",
+      "name": "Studio",
+      "category": "Masculine"
+    },
+    {
+      "file": "preset-basalt.wav",
+      "seconds": 6.57583,
+      "sha256": "3bf92d749ed58b010903c9201f0570195f03c9a703fa06ce2eeca9c9b61f6506",
+      "id": "basalt",
+      "name": "Basalt",
+      "category": "Masculine"
+    },
+    {
+      "file": "preset-reed.wav",
+      "seconds": 4.98629,
+      "sha256": "9bbdebd409813c707ed8e4c09ed1f71b01d6fdcdb82594153f87d963395aa63d",
+      "id": "reed",
+      "name": "Reed",
+      "category": "Masculine"
+    },
+    {
+      "file": "preset-linden.wav",
+      "seconds": 5.84612,
+      "sha256": "941a5331bcaf6e4de2e92f51ca6b87c180a580f2981f5fc04145e8c200a1999d",
+      "id": "linden",
+      "name": "Linden",
+      "category": "Feminine"
+    },
+    {
+      "file": "preset-opal.wav",
+      "seconds": 6.50767,
+      "sha256": "05aae109da93b66f10077dd9d775d0d26f8e5243a5f850c0be50aaf2640efb05",
+      "id": "opal",
+      "name": "Opal",
+      "category": "Feminine"
+    },
+    {
+      "file": "preset-copper.wav",
+      "seconds": 5.40229,
+      "sha256": "0d95b0a78153593a43ca19fe44fa40452165defa0589f34480cba5cfdc5a8f77",
+      "id": "copper",
+      "name": "Copper",
+      "category": "Feminine"
+    },
+    {
+      "file": "preset-kite.wav",
+      "seconds": 5.49212,
+      "sha256": "e71f1299b8b3ff9b8752e356c8ddfc8833ee9d3de54324d4430e9c1982d94124",
+      "id": "kite",
+      "name": "Kite",
+      "category": "Childlike"
+    },
+    {
+      "file": "preset-acorn.wav",
+      "seconds": 6.254,
+      "sha256": "27e4cf849c0a7ab856670e1e80a6476a6df9e0c8b29246b4a73e24820d904314",
+      "id": "acorn",
+      "name": "Acorn",
+      "category": "Childlike"
+    },
+    {
+      "file": "preset-willow.wav",
+      "seconds": 7.77992,
+      "sha256": "0a942c04aac2139e0d622e47eb5956d67cb8ea8831916a64b9aef7fe3df7e7bc",
+      "id": "willow",
+      "name": "Willow",
+      "category": "Elderly"
+    },
+    {
+      "file": "preset-vellum.wav",
+      "seconds": 7.01904,
+      "sha256": "b1c13ebb1f021ea6239e2c448b9b6a2e68d1e65f8124c6b1cf8e44050cd2a384",
+      "id": "vellum",
+      "name": "Vellum",
+      "category": "Elderly"
+    },
+    {
+      "file": "preset-relay.wav",
+      "seconds": 5.75692,
+      "sha256": "b2303e26a01fc6322eadb693be947f2848f086927733c1709c3f55f3d458887b",
+      "id": "relay",
+      "name": "Relay",
+      "category": "Robotic"
+    },
+    {
+      "file": "preset-ratchet.wav",
+      "seconds": 5.84612,
+      "sha256": "131b22574024342b9e7bff85ff36c5dcf7b7941b02203fc8f900453121368a09",
+      "id": "ratchet",
+      "name": "Ratchet",
+      "category": "Mechanical"
+    },
+    {
+      "file": "preset-terminal.wav",
+      "seconds": 4.91117,
+      "sha256": "4774493bd574d21308cb59efacb019eb124bb5936fd5397997c923a23401e7a1",
+      "id": "terminal",
+      "name": "Terminal",
+      "category": "Robotic"
+    },
+    {
+      "file": "preset-parallax.wav",
+      "seconds": 5.84612,
+      "sha256": "43841e383322de81e0ed813c0dfa4767f4f3a37c0bef259e1981486071c9bc1f",
+      "id": "parallax",
+      "name": "Parallax",
+      "category": "Alien"
+    },
+    {
+      "file": "preset-vesper.wav",
+      "seconds": 6.441,
+      "sha256": "58b244b29752800b57e0859922becf5155b85347bd7ed880f3fa88ae1f3c1b54",
+      "id": "vesper",
+      "name": "Vesper",
+      "category": "Alien"
+    },
+    {
+      "file": "preset-tideline.wav",
+      "seconds": 6.20688,
+      "sha256": "4ed54ad9a4ee5c6da23047e79650e567de03b43aadba8a240f9a04615834ca51",
+      "id": "tideline",
+      "name": "Tideline",
+      "category": "Alien"
+    },
+    {
+      "file": "preset-grotto.wav",
+      "seconds": 7.71942,
+      "sha256": "98a4020df5a7fe0b4bef40b38e8df938fc60d01fb82bd77cb45f64e1cbe2fbc8",
+      "id": "grotto",
+      "name": "Grotto",
+      "category": "Creature"
+    },
+    {
+      "file": "preset-bramble.wav",
+      "seconds": 5.74087,
+      "sha256": "2f20c78065087293894486301b61647d79344638188ee367209ad8d0383d8ae0",
+      "id": "bramble",
+      "name": "Bramble",
+      "category": "Creature"
+    },
+    {
+      "file": "preset-goblin.wav",
+      "seconds": 4.56921,
+      "sha256": "d2b735793816ae0b2ce78634aa33a2ce05d3953ac4edabd1c53e639289ca71ca",
+      "id": "goblin",
+      "name": "Goblin",
+      "category": "Creature"
+    },
+    {
+      "file": "preset-spring.wav",
+      "seconds": 6.07575,
+      "sha256": "7ea24385d864610813f63b2fbba452d8cbee6b2860162c81d9b3e4884c70e290",
+      "id": "spring",
+      "name": "Spring",
+      "category": "Cartoon"
+    },
+    {
+      "file": "preset-balloon.wav",
+      "seconds": 6.28188,
+      "sha256": "b26b93292ca2cf80638d1c76b59b1f2c076860a63bcdf71c3a78508679bea5db",
+      "id": "balloon",
+      "name": "Balloon",
+      "category": "Cartoon"
+    },
+    {
+      "file": "preset-hush.wav",
+      "seconds": 6.64554,
+      "sha256": "c8c90a07807600f541f22f1b6a179ca1ea92d004e101835d0aa245301ad50d95",
+      "id": "hush",
+      "name": "Hush",
+      "category": "Whisper"
+    },
+    {
+      "file": "preset-mist.wav",
+      "seconds": 5.84612,
+      "sha256": "d6e008ff93c5f3bc66b9a14f5c000bd94d5419f13045d618a2ee39ca00f417c4",
+      "id": "mist",
+      "name": "Mist",
+      "category": "Breathy"
+    },
+    {
+      "file": "preset-ember.wav",
+      "seconds": 5.84612,
+      "sha256": "671aa693bfb0745b5f92dfdbe00d34e0b2d1df532db51099029a14e21591dd40",
+      "id": "ember",
+      "name": "Ember",
+      "category": "Hoarse"
+    }
+  ],
+  "sentences": [
+    {
+      "file": "sentence-1.wav",
+      "seconds": 4.81675,
+      "sha256": "37af79cdcf980e3f04a01cad1aeeff3f0296b351ea55ff8b404fb5974b097dba",
+      "text": "Am Samstag bringt Clara Brot, Käse und frische Äpfel mit."
+    },
+    {
+      "file": "sentence-2.wav",
+      "seconds": 4.02396,
+      "sha256": "9fce53b38f90b711bb3d459fbce81badd88551ea53aae148c3fb15587e49ab05",
+      "text": "Zwei Kinder suchen ihren roten Ball hinter dem Haus."
+    },
+    {
+      "file": "sentence-3.wav",
+      "seconds": 5.19538,
+      "sha256": "95a41c4dbfaf159efc24f8792e0487c02bc5dd524fe6bb377e53514cb378e502",
+      "text": "Der Zug nach Berlin fährt um acht Uhr fünf vom zweiten Gleis."
+    },
+    {
+      "file": "sentence-4.wav",
+      "seconds": 4.07633,
+      "sha256": "a3a64bba75ee65e2514f831f67b6f5e5403c6a7ec6e30a11904db73d9d0df01f",
+      "text": "Im Garten blühen gelbe Blumen, und die Vögel singen."
+    },
+    {
+      "file": "sentence-5.wav",
+      "seconds": 3.62229,
+      "sha256": "aed8f6a93277cc10074222d68068dfc5524a5b12085da10913ac85cf8846b072",
+      "text": "Bitte öffne das Fenster, denn hier ist es warm."
+    },
+    {
+      "file": "sentence-6.wav",
+      "seconds": 3.04758,
+      "sha256": "128ffc807ee5b413ecc32fd7efe54501ef3a6f66b7b68391c6beafb01a9843c3",
+      "text": "Wann kommt der nächste Bus in die Stadt?"
+    },
+    {
+      "file": "sentence-7.wav",
+      "seconds": 3.3355,
+      "sha256": "04f43375d5d3ae730535d889522d9a5e1e1186f70027bca0d78a2654f5bd2756",
+      "text": "Ich dachte, die Tasche läge neben der Tür."
+    },
+    {
+      "file": "sentence-8.wav",
+      "seconds": 4.57671,
+      "sha256": "d5a92577cc2e5b7d53b5f6b1b3707d87d1bcbea483d4f238cfdf90d173947143",
+      "text": "Für den Kuchen brauchen wir drei Eier und hundert Gramm Zucker."
+    }
+  ],
+  "contrasts": [
+    {
+      "file": "contrast-01.wav",
+      "seconds": 0.40404,
+      "sha256": "947bb63521a7fd7b29a29477f041595c91c5c57075b1fa7e5c93b19e9c33b12e",
+      "text": "Masche",
+      "ipa": "maʃə",
+      "choices": [
+        "Masse",
+        "Masche"
+      ],
+      "order": 0
+    },
+    {
+      "file": "contrast-02.wav",
+      "seconds": 0.35058,
+      "sha256": "8d6c65ce148c21fa1c8cf06b8f599a6ff95f71d963cc936380def7babd72b4d1",
+      "text": "Lied",
+      "ipa": "liːt",
+      "choices": [
+        "Lied",
+        "Leid"
+      ],
+      "order": 1
+    },
+    {
+      "file": "contrast-03.wav",
+      "seconds": 0.38017,
+      "sha256": "507122fe73e78126ec0d05f55853c80dfbf5c4ff1113dbc3159d9be9550ef13c",
+      "text": "schön",
+      "ipa": "ʃøːn",
+      "choices": [
+        "schon",
+        "schön"
+      ],
+      "order": 2
+    },
+    {
+      "file": "contrast-04.wav",
+      "seconds": 0.40108,
+      "sha256": "4383f869dbd611d17bf16834692209a40d76132ff5ac4cc65aebb7b27e3f82a2",
+      "text": "Masse",
+      "ipa": "masə",
+      "choices": [
+        "Masse",
+        "Masche"
+      ],
+      "order": 3
+    },
+    {
+      "file": "contrast-05.wav",
+      "seconds": 0.29267,
+      "sha256": "9f42e5dc63adff48f3e2e11a3779127bef5deac59708df302b5e5bd709d0a3b8",
+      "text": "Bett",
+      "ipa": "bɛt",
+      "choices": [
+        "Beet",
+        "Bett"
+      ],
+      "order": 4
+    },
+    {
+      "file": "contrast-06.wav",
+      "seconds": 0.38417,
+      "sha256": "615efd7fccca5c5c1cc88c7b34d6dab81dbf8fb9e7684c07426210640cc12122",
+      "text": "schon",
+      "ipa": "ʃoːn",
+      "choices": [
+        "schon",
+        "schön"
+      ],
+      "order": 5
+    },
+    {
+      "file": "contrast-07.wav",
+      "seconds": 0.44638,
+      "sha256": "1e8b27b6b0f37bd2a5c58ef181c2b4b7b56cb8c1d2523c709cada28fe0dda85e",
+      "text": "backen",
+      "ipa": "bakən",
+      "choices": [
+        "packen",
+        "backen"
+      ],
+      "order": 6
+    },
+    {
+      "file": "contrast-08.wav",
+      "seconds": 0.34667,
+      "sha256": "90893beb3dea8942c45b808999db11e58412427509abb6425deffef2cbf60bb6",
+      "text": "Beet",
+      "ipa": "beːt",
+      "choices": [
+        "Beet",
+        "Bett"
+      ],
+      "order": 7
+    },
+    {
+      "file": "contrast-09.wav",
+      "seconds": 0.51113,
+      "sha256": "d39e8c516e43bbdb7726732df36c16b5b3694cdaeaa5d18c8e5b5b7a80efdc4b",
+      "text": "fielen",
+      "ipa": "fiːlən",
+      "choices": [
+        "füllen",
+        "fielen"
+      ],
+      "order": 8
+    },
+    {
+      "file": "contrast-10.wav",
+      "seconds": 0.46513,
+      "sha256": "0da3ba91d9deca3111fb9ee7466531573022f7f2a6ef700a00df22db49555e01",
+      "text": "packen",
+      "ipa": "pakən",
+      "choices": [
+        "packen",
+        "backen"
+      ],
+      "order": 9
+    },
+    {
+      "file": "contrast-11.wav",
+      "seconds": 0.52217,
+      "sha256": "8f0a030dca6ed8d12c7e2d4576a526636da51676938f26f52022911848e832b6",
+      "text": "rauschen",
+      "ipa": "ʁaʊʃən",
+      "choices": [
+        "rauchen",
+        "rauschen"
+      ],
+      "order": 10
+    },
+    {
+      "file": "contrast-12.wav",
+      "seconds": 0.44612,
+      "sha256": "56f5f576175747d9f998cfc36fadb4e6c5eb39baaa59fc6d65dd8c1d45d8fe6e",
+      "text": "füllen",
+      "ipa": "fʏlən",
+      "choices": [
+        "füllen",
+        "fielen"
+      ],
+      "order": 11
+    },
+    {
+      "file": "contrast-13.wav",
+      "seconds": 0.39125,
+      "sha256": "56407684c5c48934a43067b3f2614f6e47806f67f09fefc1a0d337e88697a964",
+      "text": "Gasse",
+      "ipa": "ɡasə",
+      "choices": [
+        "Tasse",
+        "Gasse"
+      ],
+      "order": 12
+    },
+    {
+      "file": "contrast-14.wav",
+      "seconds": 0.50638,
+      "sha256": "8ea2763accd77da505a7317349ec61b25dfe4e7649113bdb2670f43cf1312754",
+      "text": "rauchen",
+      "ipa": "ʁaʊxən",
+      "choices": [
+        "rauchen",
+        "rauschen"
+      ],
+      "order": 13
+    },
+    {
+      "file": "contrast-15.wav",
+      "seconds": 0.36558,
+      "sha256": "1bceb834285f2ffb25e5baeb5c9c15e6bb1b431ffcb3c41e9b36c0857a2d67d7",
+      "text": "Leid",
+      "ipa": "laɪt",
+      "choices": [
+        "Lied",
+        "Leid"
+      ],
+      "order": 14
+    },
+    {
+      "file": "contrast-16.wav",
+      "seconds": 0.40304,
+      "sha256": "8bfd0a4a5878b97435df2957ddb3a53de6f54a73d17382a121a1731f8b395ac0",
+      "text": "Tasse",
+      "ipa": "tasə",
+      "choices": [
+        "Tasse",
+        "Gasse"
+      ],
+      "order": 15
+    }
+  ]
+}
