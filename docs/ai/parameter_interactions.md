@@ -1,0 +1,10 @@
+# Coupled controls
+
+These relationships follow the planner and renderer. They describe computed targets before filtering and limiting.
+
+- **Tract geometry**. For each formant, interpolate from neutral toward the target by `articulation`, multiply by `17 / tractLength` and apply vowelOpenness to F1, tractShape to F2 and resonance to F3–F4. Frequency spacing and sample-rate ceilings constrain extremes. Turbulence center scales with the square root of the length ratio. damping multiplies oral bandwidths [85,115,150,230] Hz and nasal bandwidths.
+- **Pitch**. pitchRange scales both intonation contours and pitchVariation accents in semitones. Zero removes both movements. instability still adds flutter and cycle jitter. Frequency targets clamp to 29–780 Hz before jitter. stress affects vowel duration and dynamics gain while event stress drives accents independently.
+- **Timing**. Divide phone durations by rate and pauses by its square root, then multiply pauses by pause. rhythm differentiates stressed and reduced vowels, word onsets and pre-pause vowels. Zero pause retains contour assignment.
+- **Boundaries**. transitionMs caps the blend window at 46% of each phone. coarticulation weights the blend, consonant vowel borrowing and linked sonorant gain. nasalCoupling supplies fallback nasal level and weights nasal blending. closure attenuates oral excitation while release scales release turbulence. precision shortens burst decay and increases turbulence gain.
+- **Source**. glottalOpen sets the open fraction and glottalTilt smooths radiation and broadens the collision pulse. roughness weakens alternate pulses. periodicity multiplies voiced excitation. The air coefficient on voiced gestures is `noise * (0.021 + 0.45 * breathiness + 0.73 * (1 - periodicity))`. noise also scales aspiration and turbulence. dynamics shapes local gain while intensity affects the entire mix. Limiting compresses level differences.
+- **Direct frames** bypass phone timing, accent and boundary controls. Frame pitchScale and gain replace prosodic targets. Anatomy, phonation and articulation still apply. Frame closure directly specifies obstruction.

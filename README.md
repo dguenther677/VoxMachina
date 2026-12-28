@@ -14,6 +14,8 @@ Use Node.js 20 or newer. From the repository directory, run `npm start` and open
 
 ## Engine API
 
+The [engine guide](docs/ai/README.md) includes complete preset values, validation rules and a runnable Node example.
+
 Import the native ES module `engine/index.js` from a browser app or Node. Playback methods require Web Audio or a compatible injected audio context. All planning, PCM, config, and WAV methods are usable in Node.
 
 ```js
@@ -43,7 +45,7 @@ stopButton.addEventListener('click', () => announcer.stop());
 | `voice.state`, `subscribe(listener)` | Inspect synthesis state (`idle` or `synthesizing`), playback state (`idle`, `starting`, or `playing`), and synthesis progress from 0 to 1. Subscriptions return an unsubscribe function. |
 | `voice.cancelSynthesis()`, `stopPlayback()`, `stop()`, `dispose()` | Cancel a render, stop output with a short fade, do both, or dispose the voice. External contexts remain owned by the caller. |
 
-Render options include integer `sampleRate` (16,000–48,000 Hz, default 24,000) and integer `seed` for deterministic turbulence and cycle variation. The result is `{samples: Float32Array, sampleRate, duration}`, with duration in seconds. A render can contain up to three minutes of audio. For longer speech, divide the text into utterances at punctuation. PCM results belong to the caller. The engine retains no render history.
+Render options include integer `sampleRate` (16,000–48,000 Hz, default 24,000) and integer `seed` for deterministic turbulence and cycle variation. The result is `{samples: Float32Array, sampleRate, duration}`, with duration in seconds. The renderer accepts up to three minutes of planned speech and adds a 28 ms tail to nonempty plans. For longer speech, divide the text into utterances at punctuation. PCM results belong to the caller. The engine retains no render history.
 
 To route into an existing graph, set a voice's default destination to any `AudioNode` from its `AudioContext`, or pass a route per playback call. For example, `createVoice({ context, destination: analyser })` feeds the analyser, which the host can connect further. When synthesizing on an initial browser click, call `resumeAudio()` from the gesture before awaiting rendering.
 
