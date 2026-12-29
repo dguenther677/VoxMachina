@@ -1,3 +1,7 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { createService } from '../service/http.js';
+import { synthesizeWav } from '../synthesis.js';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -231,6 +235,33 @@ try {
     return element.duration;
   })()`);
   assert(audioFile > 1, 'Generated sample did not decode as audio.');
+  // The trusted HTTP client hands bytes to Web Audio without weakening CORS.
+  const speech = createService();
+  const speechPort = await speech.listen(0);
+  try {
+    const file = join(temporary, 'service.wav');
+    await promisify(execFile)(process.execPath, ['scripts/speech-client.js', file], {
+      env: { ...process.env, VOXMACHINA_SERVICE_PORT: String(speechPort) }
+    });
+    const wav = await readFile(file);
+    const expected = await synthesizeWav({
+      text: 'Guten Morgen! Wie geht es dir?', presetId: presets[0].id,
+      parameters: { pitch: presets[0].parameters.pitch + 1 }
+    });
+    assert.deepEqual(wav, Buffer.from(expected));
+    const decoded = await evaluate(`(async () => {
+      const bytes = Uint8Array.from(atob('${wav.toString('base64')}'), ch => ch.charCodeAt(0));
+      const context = new OfflineAudioContext(1, 1, 24000);
+      const audio = await context.decodeAudioData(bytes.buffer);
+      const samples = audio.getChannelData(0);
+      return [audio.numberOfChannels, audio.sampleRate, audio.length,
+        samples.every(Number.isFinite), samples.some(value => value !== 0)];
+    })()`);
+    assert.deepEqual(decoded, [1, 24000, (wav.length - 44) / 2, true, true]);
+    console.log('HTTP WAV decoded in Web Audio:', decoded[2], 'frames, mono 24000 Hz');
+  } finally {
+    await speech.close();
+  }
   assert.deepEqual(pageErrors, []);
   console.log(`${version.product}: local app, input modes, controls, saved presets, JSON/WAV export, audio routing, natural completion, stop, mobile layout and listening gallery passed.`);
 } finally {

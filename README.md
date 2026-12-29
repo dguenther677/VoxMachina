@@ -12,7 +12,17 @@ Use Node.js 20 or newer. From the repository directory, run `npm start` and open
 - **Import JSON** applies a voice file, and **Export JSON** saves the current parameters. **Export WAV** saves the last successful render, including audio whose playback was stopped.
 - [Listening samples](http://127.0.0.1:4173/samples/index.html) includes one render for every preset, eight German sentences, and sixteen minimal-pair clips with concealed answers.
 
+## Headless synthesis
+
+Run `npm run service` from the repository root. Check `curl http://127.0.0.1:4174/api/v1` and stop with Ctrl+C. See the [service guide](docs/ai/service.md) for a WAV download, port selection and request limits.
+
+[Performance and reliability measurements](docs/ai/VS-03.md) cover repeated requests, concurrent synthesis, cache limits and disconnects.
+
+With the service running, use `node scripts/speech-client.js preview.wav` in another terminal to discover a voice and save a new WAV. See the [API reference](docs/ai/api-v1.md), [Stage 6e handoff](docs/ai/GameMachine-6e.md) and [integrated verification](docs/ai/VS-04.md).
+
 ## Engine API
+
+For strict German text requests and in-memory WAV output, see the [shared synthesis example and v1 contract](docs/ai/api-v1.md).
 
 The [engine guide](docs/ai/README.md) includes complete preset values, validation rules and a runnable Node example.
 
@@ -90,7 +100,7 @@ German pronunciation uses an original exception list and spelling rules. Unseen 
 
 | Command | Coverage |
 | --- | --- |
-| `npm test` | German normalization and phone rules, IPA inventory, spectra, phonation, vowel glides, articulation, prosody, parameter effects, independent instances, cancellation, and WAV format. |
+| `npm test` | Loopback HTTP, service lifecycle, shared export parity, German normalization and phone rules, IPA inventory, spectra, phonation, vowel glides, articulation, prosody, parameter effects, independent instances, cancellation, and WAV format. |
 | `npm run test:browser` | A real local Chrome session with Web Audio activation, external routing, stop, input modes, controls, persistence, browser file import/export, and listening samples. Set `VOXMACHINA_CHROME` if Chrome is installed at a nonstandard path. |
 | `npm run verify` | Two speech samples per preset, pairwise acoustic differences, stability at range extremes, sample checksums, render throughput and repeated-render memory. |
 | `npm run samples` | Regenerate the listening WAV files and their manifest using the checked-in engine. |

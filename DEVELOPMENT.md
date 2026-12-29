@@ -83,3 +83,7 @@ Initial spectral measurements found that the first formant dominated high vowels
 ### Browser and pronunciation verification
 
 Headless Chrome 158.0.8127.88 passed the local application test with normal user-gesture audio activation. The test exercised text, IPA, direct frames, playback completion and interruption, output through an external Web Audio analyser, all control bindings, save/duplicate/reload/reset, file import and config/WAV export. Inspected the rendered desktop screenshot. Expanded original common-word pronunciations and added automated German normalization, vowel/consonant contrasts, stress and language-adapter coverage.
+
+## VS-04 service verification
+
+The independent loopback client and Chrome Web Audio test passed, including adapter parity. npm test passed 29 tests, npm run verify passed, and npm run test:browser passed. See [isolated measurements](docs/ai/VS-04.md) for reproduction and the unresolved RSS tail, and [Stage 6e](docs/ai/GameMachine-6e.md) for the application boundary. No game code or integration was added.

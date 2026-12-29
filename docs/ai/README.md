@@ -1,6 +1,11 @@
 # VoxMachina engine guide
 
-- [Application and VS-01 handoff](application_overview.md)
+- [Integrated verification and server memory](VS-04.md)
+- [GameMachine Stage 6e handoff](GameMachine-6e.md)
+- [Application and VS-04 handoff](application_overview.md)
+- [VS-03 performance and reliability](VS-03.md)
+- [Run the local HTTP service](service.md)
+- [Shared synthesis and v1 contract](api-v1.md)
 - [Inputs, JavaScript calls and WAV example](operations_and_interfaces.md)
 - [Voice parameters](synthesis_parameters.md)
 - [Preset values](presets.md)

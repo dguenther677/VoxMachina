@@ -1,13 +1,21 @@
-# Application and VS-01 handoff
+# Application and VS-04 handoff
 
-The offline German synthesizer uses native JavaScript modules. Run `npm start` for the static workbench on loopback port 4173 (VOXMACHINA_PORT). [demo/app.js](../../demo/app.js) owns DOM controls, JSON frame parsing, browser-local custom voices, playback activation and file downloads. It applies selected values with configure, calls the appropriate synthesize method and passes the retained result to encodeWav.
+The offline German synthesizer uses native ES modules. npm start serves the static workbench on loopback port 4173 (VOXMACHINA_PORT). [demo/app.js](../../demo/app.js) owns DOM controls, browser-local custom voices, file downloads and playback. It configures a Voice, prepares input, synthesizes cooperatively and encodes the retained result on export.
 
-[engine/index.js](../../engine/index.js) already runs headlessly. Voice owns configuration, job state and a lazy audio transport. German spelling rules and exceptions or explicit IPA produce events. gestures.js plans timed segments or takes direct frames. render.js generates mono PCM and audio.js encodes WAV. Web Audio is needed for playback. No browser storage is loaded by the engine.
+[engine/index.js](../../engine/index.js) owns the same headless path used by [shared synthesis](api-v1.md). German spelling rules and exceptions or explicit IPA produce events. gestures.js plans timed segments or takes direct frames. render.js generates mono PCM and audio.js encodes WAV. Playback alone requires Web Audio.
 
-## Next package
+## Service architecture
 
-Reuse the [Node example](operations_and_interfaces.md) with one fresh voice per job. Resolve built-ins from presets, derive descriptors from definitions and validate request keys and values strictly before construction. Compare WAV bytes against the workbench path with identical text, settings, rate and seed. Include defaults and Unicode. Fingerprint engine sources including pronunciation, gesture, renderer, encoder, schema and presets to invalidate cached audio.
+The [CLI](../../scripts/service.js) validates the port and handles process signals. The [HTTP server](../../service/http.js) owns loopback routing, header checks, body size, strict decoding, validateRequest, response mapping and connection cleanup. Catalog routes use engine presets, adapter descriptors and versionInfo directly. The [queue](../../service/queue.js) controls two running misses, eight FIFO waiters and deadlines. A fresh [worker](../../service/worker.js) receives a validated object and calls synthesizeWav with a local AbortSignal. It transfers WAV ownership to the HTTP thread. Cancellation discards late results and retains capacity until exit. Single-use workers isolate jobs and add startup cost. See [operating limits and tests](service.md).
 
-The [service proposal](../../prompts/synthesis-service.md) and [client plan](../../prompts/06e-speech-synthesis.md) describe future work. VS-01 still needs a versioned contract, safe error mapping and parity tests. The static server has no synthesis routes. Check port availability with the client before choosing a service default.
+## VS-03 additions
 
-Planning runs synchronously and the renderer allocates full PCM even during cooperative synthesis. Bound request bytes before parsing, reject empty sequences, check planned duration plus tail and cap concurrent memory. Use bounded workers and queue for HTTP isolation. Drop disconnected queued jobs and signal running cooperative jobs. A synchronous render blocks its worker until completion unless terminated. Keep raw engine errors private because they can echo input.
+[Discovery](api-v1.md#discovery) enumerates routes in memory. The [completed WAV cache](../../service/cache.js) sits after validation and before admission. Workers check the launch fingerprint on misses. The engine, planning and workbench retain the same path. See [measurements](VS-03.md) for the planning decision, capacity and remaining memory questions.
+
+## VS-04 handoff
+
+The [independent client](../../scripts/speech-client.js) discovers the live schema and writes one local WAV. [Browser verification](../../scripts/browser.js) launches it against an ephemeral service, compares the HTTP output to the adapter and passes the bytes to Chrome through its debugging pipe. The server's same-origin policy remains in effect.
+
+The [separate-process profiler](../../scripts/profile-service.js) reads in-process counts through parent/child IPC. No HTTP diagnostic route was added. See [measurements](VS-04.md) for resource behavior, latency and limits.
+
+The [Stage 6e handoff](GameMachine-6e.md) maps the required operations and defines the client boundary. GameMachine owns scheduling, decoded audio and event delivery. Only the service side and standalone consumer have been exercised.
